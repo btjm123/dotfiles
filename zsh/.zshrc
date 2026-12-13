@@ -34,6 +34,10 @@ source ~/.zoxide.zsh
 alias cd='z'
 alias cdi='zi'
 
+# nvm
+export NVM_DIR="$HOME/.nvm"
+[ -s "$(brew --prefix nvm)/nvm.sh" ] && \. "$(brew --prefix nvm)/nvm.sh"
+
 # shortcuts
 alias ls="eza -l --icons"
 alias lsf="eza -TL 3"
@@ -44,6 +48,7 @@ alias zshrc="code ~/.zshrc"
 alias reload='source ~/.zshrc;echo "ZSH aliases sourced."'
 alias stopyabai="yabai --stop-service && skhd --stop-service"
 alias startyabai="yabai --start-service && skhd --start-service"
+alias ff='FILE=$(fzf) && [ -n "$FILE" ] && open -R "$FILE"'
 alias findfile='FILE=$(fzf) && [ -n "$FILE" ] && open -R "$FILE"'
 
 alias startpsql='brew services start postgresql@14'
@@ -116,3 +121,5 @@ unset __conda_setup
 # <<< conda initialize <<<
 
 export KMP_DUPLICATE_LIB_OK=TRUE
+
+. "$HOME/.local/bin/env"
